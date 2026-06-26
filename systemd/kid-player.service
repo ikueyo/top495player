@@ -1,0 +1,19 @@
+[Unit]
+Description=KidPlayer 兒童故事機後端
+# 確保在使用者圖形/音訊工作階段(PipeWire)就緒後才啟動
+After=graphical-session.target pipewire.service
+Wants=pipewire.service
+
+[Service]
+Type=simple
+WorkingDirectory=__PROJECT_DIR__
+# 以模組方式啟動，相對 import 才正確（python3 backend/app.py 會壞）
+ExecStart=/usr/bin/python3 -m backend
+Restart=on-failure
+RestartSec=3
+# 可在這裡覆寫設定，例如音量或掃描逾時：
+# Environment=KP_VOLUME=60
+# Environment=KP_SCAN_TIMEOUT=12
+
+[Install]
+WantedBy=default.target

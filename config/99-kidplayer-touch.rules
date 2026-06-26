@@ -1,0 +1,18 @@
+# KidPlayer — 3.5" Lafvin ILI9486 面板的 XPT2046/ADS7846 電阻式觸控校正。
+#
+# 維持系統預設的 libinput（**不要**換成 evdev，會弄壞開機，見 README 教訓），
+# 只用 libinput 的「校正矩陣」把 raw 座標對到 480x320 橫式螢幕。
+#
+# 矩陣是對 normalized 座標 (raw/4095 ∈ [0,1]) 的 2x3 affine: "a b c d e f"
+#   x_out = a*x + b*y + c
+#   y_out = d*x + e*y + f
+# 本面板量到的對應：螢幕水平=raw Y、螢幕垂直=raw X 反向（軸交換+Y反轉），
+# 實際 raw 範圍約 x:435..3715、y:404..3833（非滿 0..4095）。
+# 重新量測/重算方式見 README〈觸控校正筆記〉。
+#
+# 安裝：複製到 /etc/udev/rules.d/ 後 reboot（或 udevadm reload+trigger 再重啟 labwc）。
+
+ACTION!="add|change", GOTO="kp_touch_end"
+KERNEL!="event*", GOTO="kp_touch_end"
+ATTRS{name}=="ADS7846 Touchscreen", ENV{LIBINPUT_CALIBRATION_MATRIX}="0 1.1943 -0.1179 -1.2484 0 1.1326"
+LABEL="kp_touch_end"

@@ -1,0 +1,12 @@
+# KidPlayer 後端 Python 依賴
+# 安裝（Pi / Bookworm）：
+#   pip install --break-system-packages -r requirements.txt
+#
+# 注意：picamera2 與 mpv 不在這裡——
+#   - picamera2 由 Raspberry Pi OS 內建（apt 安裝），勿用 pip 裝
+#   - mpv 是系統執行檔，用 apt 安裝
+flask>=3.0
+pyzbar>=0.1.9
+opencv-python-headless>=4.8
+requests>=2.31
+beautifulsoup4>=4.12

@@ -1,0 +1,305 @@
+/* 兒童故事機 UI —— 為 3.5 吋觸控螢幕設計的大按鈕介面 */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #FFF5E1;
+  font-family: 'Arial Rounded MT Bold', '微軟正黑體', sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+/* 頂部列：放音響設定按鈕，獨立一條，不蓋到主按鈕 */
+.topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 16px 4px 16px;
+}
+
+/* 主畫面區：填滿剩餘空間並置中內容 */
+#stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 15px 14px 15px;
+}
+
+.hidden { display: none !important; }
+
+/* --- 大按鈕（待機 / 掃描中）--- */
+.huge-btn {
+  width: 92%;
+  height: 100%;
+  border-radius: 40px;
+  border: none;
+  font-size: 3rem;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+  transition: all 0.1s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.huge-btn:active {
+  transform: translateY(10px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.15);
+}
+
+.btn-idle { background-color: #FF6B6B; }
+.btn-scanning {
+  background-color: #4ECDC4;
+  pointer-events: none;
+}
+
+/* 掃描中：相機即時預覽 */
+.cam-preview {
+  width: 88%;
+  max-height: 66%;
+  object-fit: cover;
+  border-radius: 24px;
+  background: rgba(0, 0, 0, 0.18);
+  display: none;                 /* 等第一張影格載入才顯示，避免破圖閃爍 */
+}
+.cam-preview.ready { display: block; }
+.scan-caption {
+  margin-top: 16px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+}
+
+/* --- 播放中 --- */
+.play-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+.play-info-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0 10px;
+  text-align: center;
+}
+.story-title {
+  font-size: 2rem;
+  color: #2C3E50;
+  font-weight: bold;
+  margin: 10px 0 20px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+.control-panel {
+  display: flex;
+  width: 100%;
+  height: 35%;
+  gap: 10px;
+  justify-content: space-between;
+}
+.control-btn {
+  flex: 1;
+  border-radius: 30px;
+  border: none;
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.15);
+  transition: all 0.1s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5px;
+  text-align: center;
+}
+.control-btn:active {
+  transform: translateY(8px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.15);
+}
+.ctrl-label { font-size: 1.2rem; margin-top: 5px; }
+.btn-prev { background-color: #9B59B6; }
+.btn-stop { background-color: #FFB067; }
+.btn-next { background-color: #3498DB; }
+
+.icon { font-size: 4.5rem; margin-bottom: 10px; }
+.subtitle { font-size: 1.2rem; color: #888; margin-bottom: 5px; }
+
+/* --- 音響設定按鈕（右上角浮動）--- */
+.audio-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding: 0 22px;
+  border-radius: 32px;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+  color: #2C3E50;
+  cursor: pointer;
+}
+.audio-fab .fab-icon { font-size: 2.1rem; line-height: 1; }
+.audio-fab .fab-label { font-size: 1.4rem; font-weight: bold; }
+.audio-fab:active { transform: translateY(5px); box-shadow: none; }
+
+/* --- 音響設定面板 --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.modal {
+  width: 92%;
+  max-width: 460px;
+  max-height: 92%;
+  background: #FFF5E1;
+  border-radius: 28px;
+  padding: 18px 20px 22px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2C3E50;
+  margin-bottom: 8px;
+}
+.modal-close {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: #FFB067;
+  color: white;
+  font-size: 1.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+}
+.modal-close:active { transform: translateY(4px); box-shadow: none; }
+.modal-section-label {
+  font-size: 1rem;
+  color: #888;
+  margin: 14px 0 8px;
+}
+
+/* 音量列 */
+.volume-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.vol-btn {
+  flex: 1;
+  height: 64px;
+  border-radius: 20px;
+  border: none;
+  background: #4ECDC4;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+}
+.vol-btn:active { transform: translateY(6px); box-shadow: none; }
+.volume-value {
+  flex: 1;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2C3E50;
+}
+
+/* 裝置清單 */
+.device-list { display: flex; flex-direction: column; gap: 10px; }
+.device-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #fff;
+  font-size: 1.25rem;
+  color: #2C3E50;
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+.device-row:active { transform: scale(0.98); }
+.device-row.active {
+  border-color: #4ECDC4;
+  background: #E8FBF9;
+}
+.device-row .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ccc;
+  flex-shrink: 0;
+}
+.device-row.active .dot { background: #4ECDC4; }
+.device-row .tag {
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: #FF6B6B;
+  font-weight: bold;
+}
+.device-empty { color: #999; padding: 16px; text-align: center; }
+
+/* --- 小提示 --- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(44, 62, 80, 0.92);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 24px;
+  font-size: 1.1rem;
+  z-index: 10;
+}

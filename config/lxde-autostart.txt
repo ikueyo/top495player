@@ -1,0 +1,19 @@
+# === KidPlayer 開機自動啟動（X11 / LXDE-pi 環境）===
+#
+# 這台 Pi 用的是 X11 桌面（Xorg + lxsession + openbox），不是 Wayland，
+# 所以 kiosk 前端用這個方式啟動（不要加 --ozone-platform=wayland）。
+#
+# 把下面的 @ 開頭各行，加到檔案：
+#   ~/.config/lxsession/LXDE-pi/autostart
+# （若該檔不存在，先複製系統預設：
+#    mkdir -p ~/.config/lxsession/LXDE-pi
+#    cp /etc/xdg/lxsession/LXDE-pi/autostart ~/.config/lxsession/LXDE-pi/autostart  )
+#
+# 後端改用 systemd --user 服務管理（見下方指令），所以這裡只負責：
+#   關閉螢幕休眠 + 隱藏游標 + 全螢幕開前端
+
+@xset s off
+@xset -dpms
+@xset s noblank
+@unclutter -idle 0
+@bash -c "sleep 4 && chromium-browser --kiosk --noerrdialogs --disable-infobars --no-first-run --disable-translate --disable-session-crashed-bubble --check-for-update-interval=31536000 http://localhost:5000"

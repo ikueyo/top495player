@@ -1,0 +1,6 @@
+# KidPlayer — kanshi 輸出設定（裝到 ~/.config/kanshi/config）。
+# 3.5" ILI9486 SPI 螢幕用 piscreen,drm 原生就是 480x320 橫式，這裡顯式鎖 transform normal
+# 當保險（避免桌面預設或殘留狀態把它轉成直式）。方向真要改才動 transform：normal/90/180/270。
+profile {
+    output SPI-1 transform normal position 0,0 scale 1
+}

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 執行期產物
+logs/
+*.log
+*.sock
+
+# OS / 編輯器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 不要把祕密或本機特定檔進版控
+*.pem
+id_ed25519*

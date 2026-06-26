@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>專屬故事機</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 頂部列：音響設定（獨立一條，不蓋到主按鈕） -->
+    <header class="topbar">
+      <button id="audio-fab" class="audio-fab" aria-label="音響設定">
+        <span class="fab-icon">🔊</span><span class="fab-label">音響</span>
+      </button>
+    </header>
+
+    <!-- 主畫面區（三狀態切換） -->
+    <main id="stage">
+    <!-- 待機 -->
+    <button id="scan-btn" class="huge-btn btn-idle">
+      <span class="icon">📷</span>
+      <span>點我掃描</span>
+    </button>
+
+    <!-- 掃描中：顯示相機即時預覽 -->
+    <div id="scanning-view" class="huge-btn btn-scanning hidden">
+      <img id="cam-preview" class="cam-preview" alt="">
+      <span class="scan-caption">把卡片對準鏡頭…</span>
+    </div>
+
+    <!-- 播放中 -->
+    <div id="playing-view" class="play-container hidden">
+      <div class="play-info-area">
+        <div class="subtitle">現在播放：</div>
+        <div id="story-title" class="story-title"></div>
+      </div>
+      <div class="control-panel">
+        <button class="control-btn btn-prev" data-action="prev">
+          <span>⏮️</span><span class="ctrl-label">上一個</span>
+        </button>
+        <button class="control-btn btn-stop" data-action="stop">
+          <span>⏹️</span><span class="ctrl-label">換卡片</span>
+        </button>
+        <button class="control-btn btn-next" data-action="next">
+          <span>⏭️</span><span class="ctrl-label">下一個</span>
+        </button>
+      </div>
+    </div>
+
+    </main>
+
+    <!-- 小提示（掃不到 / 出錯時短暫顯示） -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- 音響設定面板 -->
+    <div id="audio-modal" class="modal-overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <span>🔊 音響設定</span>
+          <button id="audio-close" class="modal-close">✕</button>
+        </div>
+
+        <div class="modal-section-label">音量</div>
+        <div class="volume-row">
+          <button class="vol-btn" data-vol="-10">➖</button>
+          <div id="volume-value" class="volume-value">--</div>
+          <button class="vol-btn" data-vol="10">➕</button>
+        </div>
+
+        <div class="modal-section-label">選擇喇叭</div>
+        <div id="audio-list" class="device-list">
+          <div class="device-empty">載入中…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
