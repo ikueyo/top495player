@@ -20,3 +20,6 @@ Thumbs.db
 # 不要把祕密或本機特定檔進版控
 *.pem
 id_ed25519*
+
+# Claude Code 個人本機設定（每台電腦各自，不共享）
+.claude/settings.local.json
